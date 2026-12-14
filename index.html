@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WordWorld — An Interactive Exhibition of Chinese Characters</title>
+  <link rel="icon" href="assets/seal.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="assets/landscape.png" as="image">
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs id="blinds"></defs></svg>
+  <header>
+    <button class="brand" data-page="0"><img src="assets/seal.svg" alt="">WordWorld</button>
+    <nav aria-label="Chapters">
+      <button data-page="0">Home</button>
+      <button data-page="1">Process</button>
+      <button data-page="2">Rain</button>
+      <button data-page="3">Portrait</button>
+      <button data-page="4">Gallery</button>
+    </nav>
+    <div class="tools">
+      <button id="sound" title="Play ambient sound" aria-label="Play ambient sound" aria-pressed="false">
+        <i></i><i></i><i></i><i></i><i></i>
+      </button>
+      <button id="full" title="Enter fullscreen" aria-label="Enter fullscreen">
+        <svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="cover">
+      <div class="landscape"></div>
+      <div class="intro">
+        <small>Interactive exhibition</small>
+        <h1>Words into<br><i>Landscapes</i></h1>
+        <p>From afar, a mountain range.<br>Up close, the strokes of Chinese characters.</p>
+        <button class="primary" data-page="1">Explore <svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></button>
+      </div>
+    </section>
+    <section class="method">
+      <div class="story">
+        <div>
+          <small>The process</small>
+          <h2>Drawing with words</h2>
+          <div class="steps">
+            <button><em>01</em> Observe <span>Follow the curve of the roof against the pale sky.</span></button>
+            <button><em>02</em> Isolate <span>Use masks to separate the sky, tiles, eaves, post and wall.</span></button>
+            <button><em>03</em> Name <span>Choose a character for each part. 雨 means rain and 瓦 means tile.</span></button>
+            <button><em>04</em> Compose <span>Adjust size, angle and spacing to trace each contour.</span></button>
+          </div>
+        </div>
+        <div class="study">
+          <img src="assets/rain/input.png" alt="Reference image of upturned eaves">
+          <div id="segments"></div>
+          <img class="final" src="assets/rain/art.png" alt="Eaves drawn with Chinese characters">
+        </div>
+      </div>
+    </section>
+    <section class="exhibit rain"></section>
+    <section class="exhibit portrait"></section>
+    <section class="exhibit collection"></section>
+  </main>
+  <footer>
+    <progress class="folio" aria-label="Exhibition progress" max="1" value="0"></progress>
+    <button id="next">Scroll down <svg viewBox="0 0 18 20"><path d="m3 7 6 6 6-6"/></svg></button>
+  </footer>
+  <template id="exhibit">
+    <div class="heading">
+      <small></small>
+      <h2></h2>
+      <p class="hint" aria-live="polite"></p>
+    </div>
+    <div class="stage">
+      <div class="frame source" role="button" tabindex="0"><img alt=""><div class="fragment"></div></div>
+      <div class="frame result"></div>
+      <aside></aside>
+    </div>
+    <div class="controls">
+      <button class="outline toggle" aria-expanded="false">Compare</button>
+    </div>
+  </template>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
