@@ -1,8 +1,8 @@
 // 留空时按文件名配对 assets/gallery/ORIGINALS 和 ART，行数随作品数量自动增加。
-export const gallery = []; // 手动排序示例见 note.md
+export const gallery = []; // 手动排序示例见 README.md 的 Gallery 章节
 export const github_url = '';
 
-// Rain 的四个独立开关。true 开启，false 关闭。详见 notes.md。
+// Rain 的四个独立开关。true 开启，false 关闭。详见 README.md 的 Rain 章节。
 export const rainEffects = {
   drip: true,       // 雨落成水，沿瓦汇聚到檐下
   windTrail: true,  // 快速划过时留下「风」

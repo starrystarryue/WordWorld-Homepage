@@ -305,26 +305,3 @@ document.onfullscreenchange = () => {
   full.title = document.fullscreenElement ? 'Exit fullscreen' : 'Enter fullscreen';
   full.setAttribute('aria-label',full.title);
 };
-const audio = $('#sound');
-let context;
-audio.onclick = async () => {
-  if (!context) {
-    context = new AudioContext();
-    const buffer = context.createBuffer(1,context.sampleRate*5,context.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i=0;i<data.length;i++) data[i] = (Math.random()-.5)*.19;
-    const noise = context.createBufferSource();
-    const filter = context.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.value = 1250;
-    noise.buffer = buffer;
-    noise.loop = true;
-    noise.connect(filter).connect(context.destination);
-    noise.start();
-  }
-  const on = audio.getAttribute('aria-pressed')==='false';
-  if (on) await context.resume(); else await context.suspend();
-  audio.setAttribute('aria-pressed',on);
-  audio.title = on ? 'Mute ambient sound' : 'Play ambient sound';
-  audio.setAttribute('aria-label',audio.title);
-};

@@ -34,7 +34,7 @@ Remove-Item Env:BRIDGE_WALK_SPEED -ErrorAction SilentlyContinue
 node server.mjs
 ```
 
-环境变量优先于 `works.js`。未设置时或使用 Live Server 等静态服务器时，使用下表的 `walkSpeed`。
+环境变量优先于 `works.js`。运行 `node build.mjs` 时也会把环境变量写入 `dist/index.html`。没有注入步速时，使用下表的 `walkSpeed`。
 
 ## 调整参数
 
@@ -65,4 +65,4 @@ node server.mjs
 
 原图为 Rod Waddington 的 [Yujin qiao Bridge, Shaxi](https://www.flickr.com/photos/64607715@N05/52476125351)。作品按原构图改编为汉字画并加入网页交互。原作与汉字改编的署名及 [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) 信息保存在 SVG 的 `desc` 内，交接时请保留。
 
-更多操作见 [全站维护手册](note.md) 与 [Rain 动效手册](notes.md)。
+更多操作见 [全站维护手册](README.md)、[Rain 动效参数](README.md#rain) 和 [构建与部署](README.md#deploy)。

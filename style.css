@@ -21,15 +21,7 @@ nav{gap:clamp(20px,3.1vw,65px);position:absolute;left:50%;transform:translateX(-
 nav button{font-size:clamp(15px,1.12vw,20px);position:relative;padding:13px 0}
 nav [aria-current=true]{color:var(--red)}
 nav [aria-current=true]:after{content:"";position:absolute;bottom:1px;left:50%;width:5px;height:5px;background:currentColor;border-radius:50%}
-.tools{gap:20px}
 .tools button{display:flex;align-items:center;justify-content:center;width:38px;height:38px}
-#sound{border:1px solid #253c3659;border-radius:50%;gap:2.4px}
-#sound i{width:1.6px;height:6px;background:currentColor}
-#sound i:nth-child(2){height:13px;animation-delay:-.3s}
-#sound i:nth-child(3){height:19px;animation-delay:-.7s}
-#sound i:nth-child(4){height:11px;animation-delay:-.45s}
-#sound[aria-pressed=true] i{animation-name:play;animation-duration:.65s;animation-iteration-count:infinite;animation-direction:alternate}
-@keyframes play{to{transform:scaleY(.3)}}
 section{position:relative;height:var(--page-height,100vh);overflow:hidden;display:grid;place-items:center;background:var(--paper);isolation:isolate}
 /* The gallery is one tall snap area, so its contents can still scroll freely. */
 @media (prefers-reduced-motion:no-preference){
@@ -141,7 +133,6 @@ html:has(#preview[open]){overflow:hidden}
 @media(max-width:950px){
   nav{gap:1.8vw}
   .brand{font-size:19px}
-  .tools{gap:6px}
   .intro{margin-left:9vw}
   .intro p{font-size:16px}
   .steps{width:43vw}
@@ -201,7 +192,6 @@ html:has(#preview[open]){overflow:hidden}
   nav{top:auto;width:auto;gap:12px}
   nav button{font-size:12px}
   .brand{font-size:15px}
-  .tools{gap:0}
   .tools button{scale:.75;width:32px;height:32px}
   .landscape{background-size:100% 100%;mask-image:none}
   .intro{align-self:center;margin-top:6vh}
