@@ -1,9 +1,37 @@
-// 路径相对于 index.html。画廊也支持只有 title、input、art 的条目。
+// 留空时按文件名配对 assets/gallery/ORIGINALS 和 ART，行数随作品数量自动增加。
+export const gallery = []; // 手动排序示例见 note.md
+export const github_url = '';
+
+// Rain 的四个独立开关。true 开启，false 关闭。详见 notes.md。
+export const rainEffects = {
+  drip: true,       // 雨落成水，沿瓦汇聚到檐下
+  windTrail: true,  // 快速划过时留下「风」
+  eaveWave: true,   // 点击「檐」传递波动
+  inkBloom: true    // 点击「雨」晕墨，再凝成字
+};
+
+// Rain 互动页。距离按 SVG 画布计算，时间单位为毫秒。
+export const rainMotion = {
+  tileHeight: 22,
+  tileDuration: 380,
+  tileDelay: 42,
+  shakeDistance: 4,
+  shakeDuration: 280,
+  waterSpeed: 215,
+  dropsToRelease: 3,
+  windThreshold: 480,
+  windLifetime: 850,
+  eaveLift: 12,
+  eaveDelay: 65,
+  inkRadius: 48,
+  inkDuration: 1050
+};
+
 export const rain = {
   title: 'Rain on the Eaves', input: 'assets/rain/input.png', art: 'assets/rain/art.png',
   svg: 'assets/rain/art.svg', masks: 'assets/rain/masks/',
   intro: 'Tap the sky, roof or eaves to reveal the characters.',
-  motion: 'Move across the artwork to stir the wind. Tap to scatter the rain.',
+  motion: 'Sweep across the sky. Tap a raindrop, tile, eave, post or wall.',
   labels: {
     rain: 'Rain', roof: 'Roof tiles', eave: 'Eaves', roof_tip: 'Roof tip',
     column: 'Post', wall: 'Wall'
@@ -17,24 +45,37 @@ export const rain = {
     wall: 'Each row of 墙 adds another layer to the wall.'
   }
 };
-export const portrait = {
-  title: 'A Portrait in Teal', input: 'assets/miku/input.png', art: 'assets/miku/art.png',
-  svg: 'assets/miku/art.svg', masks: 'assets/miku/masks/',
-  intro: 'Tap the hair, sleeves or eyes to reveal the characters.',
-  motion: 'Hover over the portrait on the right to see how each character shapes the figure.',
-  labels: {
-    hair_left: 'Left lock', hair_right: 'Right lock', head_hair: 'Hair', face: 'Face',
-    torso: 'Shirt', sleeve_left: 'Left sleeve', sleeve_right: 'Right sleeve',
-    skirt: 'Skirt', boot_left: 'Left boot', boot_right: 'Right boot',
-    skin_shoulders: 'Shoulders', skin_thighs: 'Thighs', hands: 'Fingertips',
-    tie: 'Tie', ribbons: 'Ribbons', hem: 'Hem', portrait_brow: 'Eyebrows',
-    portrait_eyes: 'Eyes', portrait_nose: 'Nose', portrait_mouth: 'Mouth', portrait_ear: 'Ear'
-  },
-  notes: {
-    portrait_eyes: 'Each eye is a single 目, the character for eye.',
-    portrait_mouth: 'The outline of 口 forms the lips.',
-    hair_left: 'A sweep of 发 follows the long lock of hair on the left.',
-    hair_right: 'Each 发 changes size as the lock of hair widens and narrows.'
+
+// Bridge 使用 1024 × 683 的 SVG 坐标。时间单位为毫秒，速度单位为坐标单位/秒。
+export const bridgeMotion = {
+  walkSpeed: 48,      // 默认步速。启动服务器时可用 BRIDGE_WALK_SPEED 覆盖
+  jumpHeight: 52,
+  jumpDuration: 630,
+  windLifetime: 1250,
+  willowSwing: 17,
+  rippleRadius: 156,
+  rippleLift: 18,
+  rippleDuration: 1550,
+  leafCount: 9,
+  leafDuration: 2100,
+  shakeDistance: 3,
+  shakeDuration: 340
+};
+
+export const bridge = {
+  title: 'Yujin Bridge', input: 'assets/brigde/input.jpg', art: 'assets/brigde/art.png',
+  svg: 'assets/brigde/art.svg',
+  intro: 'Tap the photograph to cross the bridge in characters.',
+  motion: 'Hover to read each character. Brush 柳 for wind, or tap 人, 水, 林, 山 and 石.',
+  reducedMotion: 'Hover to read each character. Tap 人, 柳, 水, 林, 山 or 石 to animate the scene.',
+  characters: {
+    人: ['Person', 'The two strokes of 人 form the legs of a walker crossing the bridge.'],
+    伞: ['Umbrella', 'The wide top of 伞 shelters the walker beneath it.'],
+    柳: ['Willow', 'Long strings of 柳 hang like slender branches in the breeze.'],
+    林: ['Grove', 'Two trees 木 form 林. Clusters of 林 line the riverbanks.'],
+    山: ['Mountain', 'Rows of 山 rise and fall to trace the distant ridges.'],
+    石: ['Stone', 'Each 石 is a block of stone. The tilted blocks form the arch.'],
+    水: ['Water', 'Blue-green 水 marks the current. Brown 水 reflects the stone bridge.'],
+    草: ['Grass', 'Small green 草 characters trace the grassy banks beneath the arch.']
   }
 };
-export const gallery = [rain, portrait];

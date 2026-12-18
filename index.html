@@ -4,19 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WordWorld — An Interactive Exhibition of Chinese Characters</title>
-  <link rel="icon" href="assets/seal.svg">
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
   <link rel="preload" href="assets/landscape.png" as="image">
 </head>
 <body>
-  <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs id="blinds"></defs></svg>
   <header>
-    <button class="brand" data-page="0"><img src="assets/seal.svg" alt="">WordWorld</button>
+    <div class="identity">
+      <button class="brand" data-page="0">WordWorld</button>
+      <a id="github" aria-label="GitHub repository" aria-disabled="true" title="GitHub · Link coming soon" target="_blank" rel="noopener noreferrer">
+        <img src="assets/github.svg" width="18" height="18" alt="">
+      </a>
+    </div>
     <nav aria-label="Chapters">
       <button data-page="0">Home</button>
       <button data-page="1">Process</button>
       <button data-page="2">Rain</button>
-      <button data-page="3">Portrait</button>
+      <button data-page="3">Bridge</button>
       <button data-page="4">Gallery</button>
     </nav>
     <div class="tools">
@@ -58,8 +62,14 @@
       </div>
     </section>
     <section class="exhibit rain"></section>
-    <section class="exhibit portrait"></section>
-    <section class="exhibit collection"></section>
+    <section class="exhibit bridge" data-walk-speed=""></section>
+    <section class="collection" aria-labelledby="gallery-title">
+      <div class="heading">
+        <h2 id="gallery-title">Gallery</h2>
+        <p class="hint">Choose an image to unfold its character artwork.</p>
+      </div>
+      <div class="gallery-grid"></div>
+    </section>
   </main>
   <footer>
     <progress class="folio" aria-label="Exhibition progress" max="1" value="0"></progress>
@@ -80,6 +90,15 @@
       <button class="outline toggle" aria-expanded="false">Compare</button>
     </div>
   </template>
+  <dialog id="preview" class="pair" aria-labelledby="preview-title">
+    <h2 id="preview-title"></h2>
+    <div class="stage">
+      <button class="frame source" autofocus aria-label="Return to gallery"><img alt=""></button>
+      <div class="frame result"></div>
+      <aside></aside>
+    </div>
+    <p class="hint">Tap the original or the background to return.</p>
+  </dialog>
   <script type="module" src="app.js"></script>
 </body>
 </html>

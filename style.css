@@ -1,4 +1,4 @@
-﻿*{box-sizing:border-box}
+*{box-sizing:border-box}
 :root{--paper:#f7f5ed;--ink:#172f2b;--red:#ad3727;--line:#203a312d;--edge:5vw;--bar:clamp(64px,11vh,110px);--serif:Georgia,"Times New Roman","Songti SC",SimSun,serif;--display:"Times New Roman",Times,serif}
 body{margin:0;color:var(--ink);font-family:var(--serif);background:var(--paper);scrollbar-width:none}
 html{scrollbar-width:none}
@@ -12,9 +12,11 @@ header,footer{position:fixed;left:0;right:0;z-index:6;display:flex;align-items:c
 header{top:0;height:var(--bar);justify-content:space-between}
 header::before,footer::before{content:"";position:absolute;inset:0 0 -45%;pointer-events:none;z-index:-1;opacity:var(--veil,0);background:linear-gradient(var(--paper) 0%,rgba(247,245,237,.97) 65%,transparent)}
 footer::before{inset:auto 0 -5vh;height:12vh;transform:rotate(180deg)}
-.brand,.tools,nav,.primary,#next,.controls,.steps button{display:flex;align-items:center}
-.brand{font:normal clamp(22px,2vw,34px) var(--serif);letter-spacing:-.05em;gap:12px}
-.brand img{width:1.37em}
+.identity,.tools,nav,.primary,#next,.controls,.steps button{display:flex;align-items:center}
+.brand{font:normal clamp(22px,2vw,34px) var(--serif);letter-spacing:-.05em}
+#github{display:grid;place-items:center;padding:9px;margin-left:4px}
+#github[aria-disabled],#github:hover{opacity:.6}
+#github:focus-visible{outline:2px solid var(--red)}
 nav{gap:clamp(20px,3.1vw,65px);position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
 nav button{font-size:clamp(15px,1.12vw,20px);position:relative;padding:13px 0}
 nav [aria-current=true]{color:var(--red)}
@@ -29,8 +31,14 @@ nav [aria-current=true]:after{content:"";position:absolute;bottom:1px;left:50%;w
 #sound[aria-pressed=true] i{animation-name:play;animation-duration:.65s;animation-iteration-count:infinite;animation-direction:alternate}
 @keyframes play{to{transform:scaleY(.3)}}
 section{position:relative;height:var(--page-height,100vh);overflow:hidden;display:grid;place-items:center;background:var(--paper);isolation:isolate}
-.collection{position:sticky;top:0}
-section:not(.cover):before{content:"";position:absolute;inset:0;background:url(assets/landscape.png) center/cover;opacity:.058;filter:grayscale(.6);z-index:-1}
+/* The gallery is one tall snap area, so its contents can still scroll freely. */
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-snap-type:y mandatory}
+  main > section{scroll-snap-align:start;scroll-snap-stop:always}
+  html.in-gallery{scroll-snap-type:y proximity}
+  section.fading{mask-image:linear-gradient(transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent)}
+}
+section:not(.cover,.collection):before{content:"";position:absolute;inset:0;background:url(assets/landscape.png) center/cover;opacity:.058;filter:grayscale(.6);z-index:-1}
 .cover{justify-items:start;background:#f7f1e4}
 .landscape{position:absolute;inset:0;z-index:-1;background:url(assets/landscape.png) center / 100% 100% no-repeat;filter:saturate(.76) brightness(1.025)}
 .intro{margin-left:10vw;animation:arrive 1.2s ease-out}
@@ -87,24 +95,52 @@ em{font:italic .82em var(--serif)}
 .pair .source{transform:translate(calc(-105% - 1vw),-50%) rotateY(360deg);cursor:pointer}
 .pair .result{transform:translate(calc(5% + 1vw),-50%);opacity:1;pointer-events:auto;transition-delay:.35s,.55s}
 .result path{transform-box:fill-box;transform-origin:center;transition:scale .24s;cursor:help}
-.pair .result path,.gallery-item.readable .result path{pointer-events:bounding-box}
+.pair .result path{pointer-events:bounding-box}
+.rain .result :is([data-key="roof"],[data-key="wall"],[data-key="column"]) path{cursor:pointer}
 .result g{transition:opacity .25s}
-.result .focus g:not(.lit){opacity:.16}
+.rain .result .focus g[data-key]:not(.lit),#preview .result .focus g[data-key]:not(.lit){opacity:.16}
+.rain .result .focus:has([data-key="eave"].lit,[data-key="roof_tip"].lit) :is([data-key="eave"],[data-key="roof_tip"]){opacity:1}
+.rain .result [data-clickable] path{cursor:pointer}
+.rain-fx{pointer-events:none;user-select:none;font-family:"Songti SC",SimSun,serif}
+.rain-fx text{text-anchor:middle;dominant-baseline:central}
 .result .chosen{scale:1.18}
+.bridge .source{cursor:pointer}
+.bridge .stage{--w:min(calc(var(--ratio,1.5) * 100cqh),34vw)}
+.bridge.pair aside{width:min(11.5vw,240px);right:1vw;padding:.8em;line-height:1.5;font-size:clamp(13px,1vw,18px)}
+/* These glyphs carry their own font-to-page matrices. Keep their original origin. */
+.bridge .result path{transform-box:view-box;transform-origin:0 0;cursor:pointer}
+.bridge .result .glyph{transform-box:fill-box;transform-origin:center;transition:scale .18s ease-out}
+.bridge .result .focus .glyph:not(.chosen){opacity:.32}
+.bridge .result [data-text="草"]{cursor:help}
+.bridge .result [data-text="柳"]{cursor:grab}
+.bridge .result svg{overflow:hidden;touch-action:pan-y}
+.bridge .walker path{paint-order:stroke;stroke:white;stroke-width:112;stroke-linejoin:round}
+.bridge .result .bridge-fx{pointer-events:none;user-select:none;font-family:var(--serif)}
+.bridge-fx text{text-anchor:middle;dominant-baseline:central}
 aside{position:absolute;right:3vw;top:50%;width:min(16vw,240px);padding:1em 1.2em;transform:translateY(-50%);line-height:1.8;font-size:15px;border-left:1px solid var(--line);background:#f9f6ecef;pointer-events:none;visibility:hidden}
 aside.visible{visibility:inherit}
 aside b{color:var(--red);display:block;font:40px var(--serif)}
 aside strong{display:block;margin-bottom:.4em}
 .outline{border:1px solid #25413888;height:clamp(38px,5.2vh,56px)}
-.controls{gap:2vw}
-.controls .arrow{font:26px Georgia;width:42px;height:42px}
-.collection .source{cursor:zoom-in}
-.gallery-item:not(.pair) .result{opacity:var(--blend,0);transition:transform .8s;cursor:zoom-in}
-.gallery-item.readable .result{pointer-events:auto}
-.gallery-item.pair .source{cursor:zoom-out}
+.collection{display:block;height:auto;min-height:var(--page-height,100vh);padding:var(--bar) 6vw 10vh}
+.collection .heading{margin-bottom:2.5vh}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vh,30px) 1.4vw}
+.gallery-item{min-width:0;display:grid;grid-template-rows:1fr auto;place-items:center;gap:7px;cursor:zoom-in;scroll-margin-block:var(--bar)}
+.gallery-item img{display:block;width:100%;height:auto;max-height:22vw;object-fit:contain;transition:transform .45s ease}
+.gallery-item:hover img{transform:translateY(-4px)}
+.gallery-caption{font:italic clamp(14px,1.1vw,20px) var(--serif);color:var(--red);letter-spacing:.06em}
+html:has(#preview[open]){overflow:hidden}
+#preview{padding:0;border:0;max-width:none;max-height:none;width:100%;height:100%;background:transparent;color:var(--ink);text-align:center;cursor:zoom-out}
+#preview[open]{display:flex;flex-direction:column;align-items:center;gap:3vh;padding:6vh 0}
+#preview::backdrop{background:var(--paper)}
+#preview h2{font-size:clamp(24px,4.8vh,58px);margin:0;max-width:90vw}
+#preview .source{cursor:zoom-out}
+#preview .result{cursor:default;animation:unfold .55s .35s both}
+#preview .hint{padding:0 5vw}
+@keyframes unfold{from{opacity:0;transform:translate(-30%,-50%)}}
 @media(max-width:950px){
   nav{gap:1.8vw}
-  .brand{font-size:19px;gap:6px}
+  .brand{font-size:19px}
   .tools{gap:6px}
   .intro{margin-left:9vw}
   .intro p{font-size:16px}
@@ -133,12 +169,31 @@ aside strong{display:block;margin-bottom:.4em}
   .hint{font-size:13px;letter-spacing:0}
   .stage{--w:min(calc(var(--ratio,.8) * 100cqh),84vw)}
   .pair .stage{--w:min(calc(var(--ratio,.8) * 100cqh),44vw)}
+  .bridge:not(.pair) .stage{--w:min(calc(var(--ratio,1.5) * 100cqh),90vw)}
   .frame{transition:transform .75s,width .75s,opacity .4s}
-  .controls{gap:6vw}
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3vw}
+  .gallery-item img{max-height:45vw}
   aside{top:auto;bottom:0;right:5%;width:90%;font-size:13px;padding:.4em .7em;transform:translateY(80%);text-align:center;border:0}
   aside b,aside strong{display:inline;font-size:14px;margin-right:.6em}
+  .rain.pair .stage{margin-bottom:60px}
+  .rain.pair aside{transform:translateY(100%);line-height:1.45}
   footer{bottom:3vh}
   #next{font-size:12px}
+}
+@media(max-width:1200px) and (orientation:landscape){
+  .bridge.pair .stage{--w:min(calc(var(--ratio,1.5) * 100cqh),32vw)}
+  .bridge.pair aside{transform:translateY(-50%);top:50%;bottom:auto;width:14%;right:1%;font-size:12px;text-align:left;line-height:1.35}
+}
+@media(max-aspect-ratio:1/1){
+  .bridge small{display:none}
+  .bridge{padding-top:calc(var(--bar) + 1vh)}
+  .bridge.pair .stage{--w:min(90vw,86cqh);margin-bottom:62px}
+  .bridge.pair aside{width:92%;right:4%;transform:translateY(100%);line-height:1.35;font-size:13px}
+  .bridge.pair .source{transform:translate(-50%,calc(-100% - 1vh)) scale(.65) rotateY(360deg);transform-origin:center bottom}
+  .bridge.pair .result{transform:translate(-50%,1vh)}
+  .bridge.pair .frame{top:40%;left:50%}
+  .bridge .frame{transition:transform .75s,width .75s,opacity .4s}
+  .bridge.pair{gap:1.4vh}
 }
 @media(max-height:540px) and (orientation:landscape){
   :root{--bar:52px}
@@ -154,6 +209,10 @@ aside strong{display:block;margin-bottom:.4em}
   .intro h1{font-size:min(7vw,14vh);margin:2vh 0}
   .primary,.outline{height:29px;font-size:12px}
   .exhibit{gap:1vh}
+  .bridge.pair aside{font-size:11px;line-height:1.35;padding:.6em}
+  .bridge.pair aside b{font-size:22px}
+  .rain.pair .stage{margin-bottom:0}
+  .rain.pair aside{transform:none;right:2%;top:50%;bottom:auto;width:23%;font-size:11px;line-height:1.35}
   .heading h2,.story h2{font-size:24px}
   .steps{width:48vw}
   .steps button{font-size:12px;padding:1.4vh 0;gap:1vw}
@@ -167,5 +226,4 @@ aside strong{display:block;margin-bottom:.4em}
   *{animation:none!important;transition:none!important}
 }
 
-.gallery-item{display:contents}
 [hidden]{display:none!important}
